@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Nel Moz — E-books, Receitas, Aulas &amp; Materiais Digitais</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success-soft: #d1fae5;
+      --danger: #dc2626;
+      --mpesa: #e11d48;
+      --emola: #ea580c;
+      --whatsapp: #16a34a;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: 15px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      background: var(--bg);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #10b981);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #ffffff; flex-shrink: 0;
+    }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: #cbd5e1; }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; padding: 9px 13px;
+      font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost:hover, .btn-ghost.active { background: rgba(255, 255, 255, 0.22); }
+    .btn-primary {
+      background: var(--primary); color: #ffffff; padding: 10px 16px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-whatsapp {
+      background: var(--whatsapp); color: #ffffff; padding: 12px 16px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-accent {
+      background: var(--accent); color: #ffffff; padding: 10px 15px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-secondary {
+      background: #f1f5f9; color: var(--text); padding: 9px 14px; font-weight: 600;
+      border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 8px 12px; font-weight: 700; font-size: 13px; }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 65%, #1e293b 100%);
+      color: #ffffff; padding: 28px 0 32px; margin-bottom: 22px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; }
+    .pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.35); padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.18; margin-bottom: 10px; }
+    .hero p { color: #e2e8f0; font-size: 15px; margin-bottom: 16px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px; padding: 14px;
+    }
+    .stat-label { font-size: 12px; color: #cbd5e1; }
+    .stat-value { font-size: 20px; font-weight: 800; margin-top: 2px; color: #ffffff; }
+
+    .toolbar {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .search-input {
+      flex: 1 1 220px; padding: 11px 14px; border: 1px solid var(--border);
+      border-radius: 10px; background: #f8fafc;
+    }
+    .select-input { padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; }
+    .cat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn {
+      padding: 8px 14px; border-radius: 999px; background: #f1f5f9;
+      color: var(--text); font-size: 13px; font-weight: 700;
+    }
+    .cat-btn.active { background: var(--primary); color: #ffffff; }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .section-title { font-size: 20px; font-weight: 800; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; margin-bottom: 34px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag {
+      font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: #ecfdf5; color: var(--primary-dark);
+    }
+    .tag-featured { background: var(--accent-soft); color: #92400e; }
+    .card-title { font-size: 17px; font-weight: 800; color: var(--text); }
+    .card-desc { font-size: 14px; color: var(--muted); }
+    .card-meta {
+      font-size: 12px; color: #64748b; display: flex; justify-content: space-between;
+      border-top: 1px dashed var(--border); padding-top: 10px;
+    }
+    .price { font-size: 20px; font-weight: 800; color: var(--text); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card-actions .full-span { grid-column: 1 / -1; }
+
+    .monetize-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); margin-bottom: 34px;
+    }
+    .monetize-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 14px; margin-bottom: 18px;
+    }
+    .monetize-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feedback-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .fb-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 8px;
+    }
+    .fb-card.boosted { background: #fffbeb; border-color: #fcd34d; }
+    .fb-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .fb-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 8px;
+      border-radius: 999px; background: #e2e8f0; color: #1e293b;
+    }
+    .fb-badge.boost { background: #fde68a; color: #78350f; }
+    .fb-badge.request { background: #dbeafe; color: #1e40af; }
+    .fb-badge.tip { background: #d1fae5; color: #065f46; }
+    .admin-reply {
+      background: #ffffff; border-left: 3px solid var(--primary);
+      padding: 8px 10px; border-radius: 6px; font-size: 13px; color: #334155;
+    }
+
+    .admin-panel {
+      background: #ffffff; border: 2px solid var(--bg); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 36px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+    .admin-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 9px 14px; border-radius: 10px; background: #f1f5f9;
+      color: var(--text); font-weight: 700; font-size: 14px;
+    }
+    .tab-btn.active { background: var(--bg); color: #ffffff; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .kpi-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-card h4 { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-card strong { font-size: 20px; color: var(--text); }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 700; color: #334155; }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: #ffffff; width: 100%;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 800; font-size: 12px; text-transform: uppercase; color: #475569; }
+
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+      z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff; border-radius: 16px; width: 100%; max-width: 540px;
+      max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 800; }
+    .close-btn { background: #f1f5f9; color: var(--text); width: 34px; height: 34px; border-radius: 999px; font-weight: 800; }
+    .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
+    .pay-option {
+      border: 2px solid var(--border); border-radius: 12px; padding: 12px;
+      text-align: left; background: #ffffff; font-weight: 700;
+    }
+    .pay-option.selected.mpesa { border-color: var(--mpesa); background: #fff1f2; color: #9f1239; }
+    .pay-option.selected.emola { border-color: var(--emola); background: #fff7ed; color: #9a3412; }
+    .sample-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; font-size: 14px; white-space: pre-line; margin: 10px 0 14px;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--bg); color: #ffffff; padding: 11px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; z-index: 80; display: none; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { display: block; }
+    footer { background: var(--bg); color: #cbd5e1; padding: 24px 0; font-size: 13px; margin-top: 20px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .card-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">NM</div>
+        <div>
+          <div class="brand-title" id="storeNameDisplay">Loja Nel Moz</div>
+          <div class="brand-sub" id="storeSloganDisplay">E-books, Receitas, Aulas &amp; Materiais • M-Pesa &amp; e-Mola</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="openAccessModal()">Meus Acessos</button>
+        <button class="btn-ghost" onclick="openFeedbackModal('feedback')">Feedback &amp; Ganho</button>
+        <button class="btn-ghost" onclick="openCartModal()">Carrinho (<span id="cartCount">0</span>)</button>
+        <button class="btn-primary" id="adminToggleBtn" onclick="toggleAdminPanel()">Painel Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">ATIVO EM MOÇAMBIQUE • PAGAMENTO NA HORA</span>
+        <h1>A sua loja digital de E-books, Receitas, Aulas e Materiais</h1>
+        <p>Compre com M-Pesa (84/85) ou e-Mola (86/87), receba acesso imediato e apoie ou peça novos conteúdos diretamente pela comunidade.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn-primary" onclick="scrollToCatalog()">Ver Catálogo</button>
+          <button class="btn-accent" onclick="openFeedbackModal('request')">Pedir Novo Conteúdo</button>
+          <button class="btn-ghost" onclick="shareStoreLink()">Partilhar Loja</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">Produtos Ativos</div>
+          <div class="stat-value" id="heroProductCount">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Receita Total da Loja</div>
+          <div class="stat-value" id="heroRevenue">0 MT</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Ganhos com Feedbacks</div>
+          <div class="stat-value" id="heroFeedbackRevenue">0 MT</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pedidos Concluídos</div>
+          <div class="stat-value" id="heroOrdersCount">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="admin-panel" id="adminPanel" style="display:none;">
+      <div class="section-head">
+        <div>
+          <span class="pill" style="background:#dcfce7; color:#166534; border-color:#86efac;">ADMINISTRADOR AUTENTICADO</span>
+          <h2 class="section-title">Painel de Gestão — <span id="adminStoreName">Loja Nel Moz</span></h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="resetDemoMetrics()">Zerar Métricas</button>
+          <button class="btn-danger" onclick="logoutAdmin()">Sair do Admin</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="overview" onclick="switchAdminTab('overview', this)">Resumo &amp; Ganhos</button>
+        <button class="tab-btn" data-tab="products" onclick="switchAdminTab('products', this)">Gerir Produtos</button>
+        <button class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders', this)">Pedidos</button>
+        <button class="tab-btn" data-tab="feedbacks" onclick="switchAdminTab('feedbacks', this)">Feedbacks &amp; Monetização</button>
+        <button class="tab-btn" data-tab="settings" onclick="switchAdminTab('settings', this)">Configurações</button>
+      </div>
+
+      <div id="adminTabContent"></div>
+    </section>
+
+    <div class="toolbar" id="catalogToolbar">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar e-books, receitas, aulas, planilhas..." oninput="renderCatalog()" />
+        <select id="sortSelect" class="select-input" onchange="renderCatalog()">
+          <option value="featured">Ordenar: Destaques</option>
+          <option value="price-asc">Menor preço (MT)</option>
+          <option value="price-desc">Maior preço (MT)</option>
+          <option value="sales">Mais vendidos</option>
+        </select>
+      </div>
+      <div class="cat-list" id="categoryButtons"></div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Catálogo de Conteúdos Digitais</h2>
+      <span id="catalogCounter" style="font-size:13px; color:var(--muted);"></span>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+
+    <section class="monetize-box" id="feedbackSection">
+      <div class="monetize-top">
+        <div>
+          <span class="pill" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">COMUNIDADE &amp; MONETIZAÇÃO</span>
+          <h2 class="section-title">Feedbacks, Impulsos &amp; Encomendas de Conteúdo</h2>
+          <p style="color:var(--muted); font-size:14px; margin-top:4px;">
+            Deixe o seu feedback, destaque o seu comentário no topo, peça uma aula/receita/e-book novo ou envie um apoio via M-Pesa / e-Mola.
+          </p>
+        </div>
+        <div class="monetize-btns">
+          <button class="btn-secondary" onclick="openFeedbackModal('feedback')">Deixar Feedback</button>
+          <button class="btn-accent" onclick="openFeedbackModal('boost')">Impulsionar (<span id="boostFeeLabel">35 MT</span>)</button>
+          <button class="btn-primary" onclick="openFeedbackModal('request')">Pedir Conteúdo (<span id="requestFeeLabel">100 MT</span>)</button>
+          <button class="btn-secondary" onclick="openFeedbackModal('tip')">Enviar Gorjeta</button>
+        </div>
+      </div>
+
+      <div class="feedback-grid" id="feedbackList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerStoreName">Loja Nel Moz</strong> • Pagamentos via M-Pesa e e-Mola em Meticais (MT)
+      </div>
+      <div id="footerContacts">
+        M-Pesa: <strong id="footerMpesa">84 000 0000</strong> • e-Mola: <strong id="footerEmola">86 000 0000</strong>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
+    <div class="modal" id="modalBox">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "loja_nel_moz_v2";
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "prod-1",
+        title: "Guia Completo: Salgados & Bolos Lucrativos em Moçambique",
+        category: "Receitas",
+        price: 250,
+        format: "E-book PDF (38 págs)",
+        featured: true,
+        active: true,
+        sales: 0,
+        description: "Receitas testadas de chamussas, rissóis, bolos simples e coberturas com cálculo de custos em Meticais para vender por encomenda.",
+        sample: "AMOSTRA GRÁTIS — Chamussa Clássica Crocante:\n• Massa leve sem estourar na fritura\n• Recheio temperado com especiarias locais\n• Dica de rendimento: 25 unidades por lote com margem estimada."
+      },
+      {
+        id: "prod-2",
+        title: "E-book: Renda Extra Digital do Zero no Telemóvel",
+        category: "E-books",
+        price: 300,
+        format: "E-book PDF + Checklist",
+        featured: true,
+        active: true,
+        sales: 0,
+        description: "Passo a passo prático para criar ofertas digitais, divulgar no WhatsApp, Facebook e TikTok e fechar vendas rápidas.",
+        sample: "AMOSTRA GRÁTIS — Regra dos
